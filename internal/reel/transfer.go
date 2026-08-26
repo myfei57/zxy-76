@@ -32,6 +32,12 @@ func (t *TransferService) Retry() error {
 }
 
 func (t *TransferService) change(retry bool) error {
+	// 新卷轴未投入之前不允许退旧卷轴，否则纸尾失去支撑会直接绷断。
+	// 投新卷轴时 TailService 会置位就绪标志，此处据此校验换卷时序。
+	if t.tail == nil || !t.tail.Ready() {
+		return fmt.Errorf("new spool not engaged: engage new spool before retracting the old spool")
+	}
+	t.tail.MarkConsumed()
 	t.seq++
 	if err := t.store.SaveBool("reel.spool.old_retracted", true); err != nil {
 		return err
@@ -41,7 +47,7 @@ func (t *TransferService) change(retry bool) error {
 		action = "reel_change_retry"
 	}
 	t.reg.SetState("reel", "old_retracted")
-	t.audit.Record("reel", action, fmt.Sprintf("seq=%d new spool engaged", t.seq))
+	t.audit.Record("reel", action, fmt.Sprintf("seq=%d old spool retracted (new spool engaged)", t.seq))
 	t.bus.Publish(event.OldRetracted, retry)
 	return nil
 }

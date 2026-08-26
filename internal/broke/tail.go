@@ -31,6 +31,15 @@ func (t *TailService) MarkReady() error {
 	return nil
 }
 
+// MarkConsumed clears the tail-ready latch after a spool change has consumed it.
+// Resetting the latch forces the next change to wait for a freshly engaged
+// spool, so the paper tail is never left unsupported on a subsequent reel change.
+func (t *TailService) MarkConsumed() {
+	t.ready = false
+	t.reg.SetState("broke", "tail_consumed")
+	t.audit.Record("broke", "tail_consumed", "tail readiness consumed by spool change")
+}
+
 func (t *TailService) Ready() bool {
 	return t.ready
 }
