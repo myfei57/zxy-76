@@ -22,9 +22,15 @@ func NewPickupService(st *store.Store, bus *event.Bus, reg *ns.Registry, au *aud
 }
 
 func (p *PickupService) PickupDone() error {
+	// Publishing BrokeHandled lets BreakService clear its latch, persist
+	// reel.broke.latch=false and bump the handled count. Without this the
+	// latch stays set after the first break and the next ReportBreak() is
+	// rejected ("broke handling pending, latch not reset"), so broke piles up
+	// and chokes the pulper inlet.
 	p.count++
 	p.reg.SetState("broke", "latch_reset")
 	p.audit.Record("broke", "pickup_done", fmt.Sprintf("count=%d", p.count))
+	p.bus.Publish(event.BrokeHandled, true)
 	return nil
 }
 
