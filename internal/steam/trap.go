@@ -39,6 +39,13 @@ func (t *TrapService) Drain() (DrainEvent, error) {
 }
 
 func (t *TrapService) Restart() error {
+	drained, ok, err := t.store.LoadBool("steam.condensate.drained")
+	if err != nil {
+		return err
+	}
+	if ok {
+		t.drained = drained
+	}
 	return nil
 }
 
