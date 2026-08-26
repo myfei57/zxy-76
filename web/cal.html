@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>压光操作 - PaperMill</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<h1>压光机操作</h1>
+<nav>
+<a href="/">总览</a>
+<a href="/dry.html">干燥操作</a>
+<a href="/glue.html">施胶操作</a>
+<a href="/cal.html">压光操作</a>
+<a href="/alarms.html">告警</a>
+</nav>
+<form id="stabilize-form">
+<label>线速度 <input id="speed" type="number" step="1" value="560"></label>
+<button type="submit">稳速</button>
+</form>
+<form id="nip-form">
+<button type="submit">合压区</button>
+</form>
+<div id="result"></div>
+<script src="/app.js"></script>
+</body>
+</html>

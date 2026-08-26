@@ -1,0 +1,13 @@
+.git
+.gitignore
+.claude
+.verification-cache
+evidence
+cases
+workspaces
+private_oracles
+runner
+*.jsonl
+*.log
+*.zip
+*.exe
