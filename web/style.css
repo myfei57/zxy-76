@@ -1,0 +1,45 @@
+body {
+  font-family: "Microsoft YaHei", sans-serif;
+  margin: 24px;
+  background: #f5f7fa;
+  color: #223;
+}
+nav a {
+  margin-right: 12px;
+  color: #1460aa;
+  text-decoration: none;
+}
+form {
+  margin: 12px 0;
+}
+button {
+  margin-left: 8px;
+  padding: 6px 14px;
+}
+.light {
+  display: inline-block;
+  margin: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #ccc;
+}
+.light span {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: #667;
+}
+.light.ok {
+  border-left: 5px solid #2e9e44;
+}
+.light.bad {
+  border-left: 5px solid #c33;
+}
+.alarm {
+  color: #a11;
+  font-weight: bold;
+}
+input {
+  padding: 4px;
+}

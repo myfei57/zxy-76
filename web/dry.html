@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>干燥操作 - PaperMill</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<h1>干燥部操作</h1>
+<nav>
+<a href="/">总览</a>
+<a href="/dry.html">干燥操作</a>
+<a href="/glue.html">施胶操作</a>
+<a href="/cal.html">压光操作</a>
+<a href="/alarms.html">告警</a>
+</nav>
+<form id="speed-form">
+<label>水份目标 <input id="moisture" type="number" step="0.1" value="40"></label>
+<button type="submit">提速</button>
+</form>
+<form id="drain-form">
+<button type="submit">排冷凝水</button>
+</form>
+<div id="result"></div>
+<script src="/app.js"></script>
+</body>
+</html>
